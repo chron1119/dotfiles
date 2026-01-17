@@ -10,25 +10,52 @@ local config = wezterm.config_builder()
 
 config.color_scheme = "Firefly Traditional"
 
-config.window_background_opacity = 0.75
+-- 背景の透過率
+config.window_background_opacity = 0.7
+-- 背景のぼかし
+config.macos_window_background_blur = 1
 
-local host_env = os.getenv("OS")
-if host_env == "Windows_NT" then
+local host_env = wezterm.target_triple
+if host_env == "x86_64-pc-windows-msvc" then
 	config.default_prog = { "pwsh", "-Login" }
-elseif host_env == "Linux" then
+	config.font_size = 16.0
+	config.font = wezterm.font_with_fallback({
+		"Hack Nerd Font",
+		"源柔ゴシック等幅",
+	})
+
+	-- タブバーの設定
+	config.use_fancy_tab_bar = true
+	config.window_frame = {
+		font = wezterm.font({ family = "Hack Nerd Font", weight = "Bold" }),
+		font_size = 16.0,
+		-- タブバーを透過
+		inactive_titlebar_bg = "none",
+		active_titlebar_bg = "none",
+	}
+elseif host_env == "x86_64-unknown-linux-gnu" then
 	config.default_prog = { "bash", "-l" }
-elseif host_env == "Darwin" then
+elseif host_env == "aarch64-apple-darwin" then
+	config.font_size = 16.0
+	config.font = wezterm.font_with_fallback({
+		"Hack Nerd Font",
+		"源柔ゴシック等幅",
+	})
+
+	-- タブバーの設定
+	config.use_fancy_tab_bar = true
+	config.window_frame = {
+		font = wezterm.font({ family = "Hack Nerd Font", weight = "Bold" }),
+		font_size = 16.0,
+		-- タブバーを透過
+		inactive_titlebar_bg = "none",
+		active_titlebar_bg = "none",
+	}
 end
 
-config.font_size = 16.0
-config.font = wezterm.font_with_fallback({
-  "Hack Nerd Font",
-  "源柔ゴシック等幅",
-})
-
-config.window_frame = {
-	font = wezterm.font({ family = "Hack Nerd Font", weight = "Bold" }),
-	font_size = 16.0,
+-- タブバーを背景と同じ色にする
+config.window_background_gradient = {
+	colors = { "#000000" },
 }
 
 config.disable_default_key_bindings = true
@@ -39,7 +66,8 @@ config.key_tables = keybinds.key_tables
 
 config.status_update_interval = 1000
 
-config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
+-- タイトルバーを削除
+config.window_decorations = "RESIZE"
 
 local mousebinds = require("mousebinds")
 config.disable_default_mouse_bindings = false
