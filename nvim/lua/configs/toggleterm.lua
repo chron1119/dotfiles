@@ -74,7 +74,7 @@ wk.add({
   mode = { "n", "t" },
   { "<C-\\>", toggle_horizontal_term },
   { "<M-d>", toggle_float_term },
-  { "<C-c>", toggle_term_all },
+  -- { "<C-c>", toggle_term_all },
 })
 
 local function set_terminal_keymap()

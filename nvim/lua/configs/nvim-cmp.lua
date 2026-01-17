@@ -38,6 +38,7 @@ else
       end,
     },
     sources = cmp.config.sources({
+      { name = "codecompanion" },
       { name = "lazydev" },
       {
         name = "nvim_lsp",

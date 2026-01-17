@@ -6,7 +6,7 @@ require("mason-lspconfig").setup({
   ensure_installed = {
     "pyright",
     "lua_ls",
-    "jdtls",
+    -- "jdtls",
     "ruff",
     "rust_analyzer",
     "html",
@@ -43,6 +43,7 @@ vim.lsp.config("lua_ls", {
 })
 
 -- java
+-- require("java").setup({})
 vim.lsp.config("jdtls", {
   on_attach = require("configs.nvim-java").on_attach,
 })
@@ -260,7 +261,7 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 
 -- dap settings
 require("mason-nvim-dap").setup({
-  ensure_installed = { "python", "js", "chrome", "javadbg", "javatest" },
+  ensure_installed = { "python", "js", "javadbg", "javatest" },
   automatic_installation = false,
   handlers = {
     function(config)

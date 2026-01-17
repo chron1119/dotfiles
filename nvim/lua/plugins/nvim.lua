@@ -187,15 +187,7 @@ return {
     "SmiteshP/nvim-navic",
     dependencies = { "neovim/nvim-lspconfig" },
     config = function()
-      require("nvim-navic").setup({
-        lsp = {
-          auto_attach = true,
-          preference = {
-            "volar",
-            "tsserver",
-          },
-        },
-      })
+      require("configs.nvim-navic")
     end,
   },
   {
@@ -371,5 +363,15 @@ return {
     event = { "CmdlineEnter" },
     ft = { "go", "gomod" },
     -- build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
+  },
+  {
+    "olimorris/codecompanion.nvim",
+    config = function()
+      require("configs.codecompanion")
+    end,
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+    },
+    version = "17.33.0",
   },
 }
