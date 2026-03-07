@@ -66,7 +66,6 @@ return {
     end,
   },
   "williamboman/mason.nvim",
-  "williamboman/mason-lspconfig.nvim",
   "b0o/schemastore.nvim",
   -- 'MunifTanjim/prettier.nvim',
   {

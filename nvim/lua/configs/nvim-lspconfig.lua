@@ -2,31 +2,53 @@ local cmp_nvim_lsp = require("cmp_nvim_lsp")
 local capabilities = cmp_nvim_lsp.default_capabilities()
 
 require("mason").setup()
-require("mason-lspconfig").setup({
-  ensure_installed = {
-    "pyright",
-    "lua_ls",
-    -- "jdtls",
-    "ruff",
-    "rust_analyzer",
-    "html",
-    "emmet_ls",
-    "vue_ls",
-    "tailwindcss",
-    "ts_ls",
-    "cssls",
-    "yamlls",
-    "jsonls",
-    "gopls",
-  },
-  automatic_enable = {
-    exclude = {
-      "rust_analyzer",
-      "gopls",
-      -- "jdtls",
-    },
-  },
-})
+local mason_registry = require("mason-registry")
+local pkg_specs_all = mason_registry.get_all_package_specs()
+
+local lspconfig_to_pkg = {}
+for _, pkg_spec in ipairs(pkg_specs_all) do
+  -- nvim-lspconfigで定義された名称がmason-registryに記録されているか確認
+  if vim.tbl_get(pkg_spec, "neovim", "lspconfig") ~= nil then
+    -- キーをnvim-lspconfigで定義された名称、値をmason.nvimで定義された名称としてテーブル作成
+    local key = pkg_spec.neovim.lspconfig
+    local value = pkg_spec.name or key
+    lspconfig_to_pkg[key] = value
+  end
+end
+
+local servers = {
+  "pyright",
+  "lua_ls",
+  -- "jdtls",
+  "ruff",
+  "rust_analyzer",
+  "html",
+  "emmet_ls",
+  "vue_ls",
+  "tailwindcss",
+  "ts_ls",
+  "cssls",
+  "yamlls",
+  "jsonls",
+  "gopls",
+}
+local packages = {}
+for _, lspcfg_name in ipairs(servers) do
+  local lsp = lspconfig_to_pkg[lspcfg_name] or lspcfg_name
+  table.insert(packages, lsp)
+end
+
+-- mason-registryの内容を取得・同期
+mason_registry.refresh(function()
+  -- パッケージ名のテーブルを走査
+  for _, pkg_name in ipairs(packages) do
+    -- 対象が未インストールならインストール
+    if not mason_registry.is_installed(pkg_name) then
+      local pkg = mason_registry.get_package(pkg_name)
+      pkg:install()
+    end
+  end
+end)
 
 -- lua
 vim.lsp.config("lua_ls", {
@@ -43,11 +65,12 @@ vim.lsp.config("lua_ls", {
 })
 
 -- java
+-- nvimではjavaを扱わない
 -- require("java").setup({})
-vim.lsp.config("jdtls", {
-  on_attach = require("configs.nvim-java").on_attach,
-})
-require("configs.nvim-java").keymap()
+-- vim.lsp.config("jdtls", {
+--   on_attach = require("configs.nvim-java").on_attach,
+-- })
+-- require("configs.nvim-java").keymap()
 -- vim.api.nvim_create_autocmd({ "FileType" }, {
 --   group = vim.api.nvim_create_augroup("MyJavaSetup", {}),
 --   pattern = "java",
