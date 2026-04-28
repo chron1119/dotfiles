@@ -59,7 +59,7 @@ config.window_background_gradient = {
 }
 
 config.disable_default_key_bindings = true
-config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 2000 }
+config.leader = { key = "\\", mods = "CTRL", timeout_milliseconds = 2000 }
 local keybinds = require("keybinds")
 config.keys = keybinds.keys
 config.key_tables = keybinds.key_tables
