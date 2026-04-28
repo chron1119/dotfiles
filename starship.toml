@@ -253,7 +253,7 @@ symbol = "󰏗 "
 [python]
 symbol = " "
 style = "bg:#212736"
-format = '[[ $symbol ($version) ](fg:#769ff0 bg:#212736)]($style)'
+format = '[[ ${symbol}${pyenv_prefix} (${version} )(\($virtualenv\) )](fg:#769ff0 bg:#212736)]($style)'
 
 [rlang]
 symbol = "󰟔 "
