@@ -29,7 +29,6 @@ if require("utils").is_vscode() then
 else
   local luasnip = require("luasnip")
   local lspkind = require("lspkind")
-  require("copilot_cmp").setup()
 
   cmp.setup({
     snippet = {
@@ -54,8 +53,6 @@ else
     }, {
       { name = "crates" },
       { name = "buffer", keyword_length = 3 },
-    }, {
-      { name = "copilot", keyword_length = 2 },
     }),
     -- mapping = cmp.mapping.preset.insert({
     mapping = {

@@ -19,6 +19,7 @@ return {
     config = function()
       require("configs.nvim-treesitter")
     end,
+    branch = "main",
   },
   "sainnhe/everforest",
   "tomasiser/vim-code-dark",
@@ -43,11 +44,13 @@ return {
       require("configs.toggleterm")
     end,
   },
-  -- "rust-lang/rust.vim",
   {
     "mrcjkb/rustaceanvim",
-    version = "^5", -- Recommended
+    version = "^8", -- Recommended
     lazy = false, -- This plugin is already lazy
+    config = function ()
+      require("configs.rustaceanvim")
+    end
   },
   {
     "saecki/crates.nvim",
@@ -80,23 +83,6 @@ return {
     -- end,
   },
   {
-    "zbirenbaum/copilot.lua",
-    config = function()
-      require("configs.copilot")
-    end,
-  },
-  {
-    "CopilotC-Nvim/CopilotChat.nvim",
-    dependencies = {
-      { "zbirenbaum/copilot.lua" },
-      { "nvim-lua/plenary.nvim", branch = "master" }, -- for curl, log and async functions
-    },
-    build = "make tiktoken", -- Only on MacOS or Linux
-    config = function()
-      require("configs.copilot-chat")
-    end,
-  },
-  {
     "L3MON4D3/LuaSnip",
     version = "v2.*",
     dependencies = {
@@ -118,7 +104,6 @@ return {
       "hrsh7th/cmp-cmdline",
       "onsails/lspkind.nvim",
       "hrsh7th/cmp-nvim-lsp-signature-help",
-      "zbirenbaum/copilot-cmp",
     },
   },
   -- { "mfussenegger/nvim-jdtls" },
@@ -362,15 +347,5 @@ return {
     event = { "CmdlineEnter" },
     ft = { "go", "gomod" },
     -- build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
-  },
-  {
-    "olimorris/codecompanion.nvim",
-    config = function()
-      require("configs.codecompanion")
-    end,
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    version = "17.33.0",
   },
 }

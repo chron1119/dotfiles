@@ -21,6 +21,7 @@ set("clipboard", "unnamedplus", {})
 if vim.g.vscode == 1 then
   local vscode = require("vscode")
   vim.notify = vscode.notify
+  set("cmdheight", 4, {})
 else
   -- disable netrw at the very start of your init.lua
   g.loaded_netrw = 1

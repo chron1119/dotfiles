@@ -1,6 +1,3 @@
-local cmp_nvim_lsp = require("cmp_nvim_lsp")
-local capabilities = cmp_nvim_lsp.default_capabilities()
-
 require("mason").setup()
 local mason_registry = require("mason-registry")
 local pkg_specs_all = mason_registry.get_all_package_specs()
@@ -26,11 +23,14 @@ local servers = {
   "emmet_ls",
   "vue_ls",
   "tailwindcss",
-  "ts_ls",
+  -- "ts_ls",
+  "vtsls",
   "cssls",
   "yamlls",
   "jsonls",
   "gopls",
+  "cspell_ls",
+  "markdown_oxide",
 }
 local packages = {}
 for _, lspcfg_name in ipairs(servers) do
@@ -50,101 +50,34 @@ mason_registry.refresh(function()
   end
 end)
 
+for _, lsp_name in ipairs(servers) do
+  vim.lsp.enable(lsp_name)
+end
+
 -- lua
-vim.lsp.config("lua_ls", {
-  settings = {
-    Lua = {
-      completion = {
-        callSnippet = "Replace",
-      },
-      diagnostics = {
-        global = { "vim" },
-      },
-    },
-  },
-})
+-- vim.lsp.enable("lua_ls")
 
 -- java
 -- nvimではjavaを扱わない
--- require("java").setup({})
--- vim.lsp.config("jdtls", {
---   on_attach = require("configs.nvim-java").on_attach,
--- })
--- require("configs.nvim-java").keymap()
--- vim.api.nvim_create_autocmd({ "FileType" }, {
---   group = vim.api.nvim_create_augroup("MyJavaSetup", {}),
---   pattern = "java",
---   callback = function()
---     require("java").setup()
---   end,
---   once = true,
--- })
 
 -- python
-vim.lsp.config("pyright", {
-  settings = {
-    pyright = {
-      -- using Ruff's import organaizer
-      disableOrgnizeImports = true,
-    },
-    python = {
-      analysis = {
-        -- Ignore all files for analysis to exclusively use Ruff for linting
-        ignore = { "*" },
-      },
-    },
-  },
-})
+-- vim.lsp.enable("pyright")
 
 -- ts
-local home = vim.fn.expand("$HOME")
-local vue_typescript_plugin = home
-  .. "/.volta/tools/image/packages/@vue/typescript-plugin/lib/node_modules/@vue/typescript-plugin"
-vim.lsp.config("ts_ls", {
-  init_options = {
-    plugins = {
-      {
-        name = "@vue/typescript-plugin",
-        location = vue_typescript_plugin,
-        languages = { "javascript", "typescript", "vue" },
-      },
-    },
-  },
-  filetypes = {
-    "typescript",
-    "javascript",
-    "typescriptreact",
-    "javascriptreact",
-    "vue",
-  },
-})
+-- vim.lsp.enable("vtsls")
 
 -- json
-vim.lsp.config("jsonls", {
-  settings = {
-    json = {
-      schemas = require("schemastore").json.schemas(),
-      validate = { enable = true },
-    },
-  },
-})
+-- vim.lsp.enable("jsonls")
 
 -- yaml
-vim.lsp.config("yamlls", {
-  settings = {
-    schemaStore = {
-      enable = false,
-      url = "",
-    },
-    schemas = require("schemastore").yaml.schemas(),
-  },
-})
+-- vim.lsp.enable("yamlls")
 
 -- markdown
-vim.lsp.config("markdown_oxide", {
-  capabilities = capabilities,
-})
-vim.lsp.enable("markdown_oxide")
+-- vim.lsp.enable("markdown_oxide")
+
+-- cspell_ls
+-- vim.lsp.enable("cspell_ls")
+
 
 local null_ls = require("null-ls")
 require("mason-null-ls").setup({
@@ -177,33 +110,8 @@ require("mason-null-ls").setup({
     end,
   },
 })
-local lsp_format = function(bufnr)
-  vim.lsp.buf.format({
-    filter = function(client)
-      local list = { "null-ls", "rust-analyzer", "ruff" }
-      for _, m in ipairs(list) do
-        if m == client.name then
-          return true
-        end
-      end
-      return false
-    end,
-    bufnr = bufnr,
-  })
-end
 
-local function on_attach_format(client, bufnr)
-  if client.supports_method("textDocument/formatting") then
-    vim.keymap.set("n", "<space>f", function()
-      lsp_format(bufnr)
-    end, { buffer = bufnr, desc = "lsp: Format" })
-  end
-  if client.supports_method("textDocument/rangeFormatting") then
-    vim.keymap.set("x", "<space>f", function()
-      vim.lsp.buf.format({ bufnr = vim.api.nvim_get_current_buf() })
-    end, { buffer = bufnr, desc = "lsp: Format" })
-  end
-end
+local on_attach_format = require("lsp_utils").on_attach_format
 
 null_ls.setup({
   on_attach = on_attach_format,
@@ -358,41 +266,3 @@ map("n", "<space>d", function()
   dapui.toggle()
 end, dapui_opts("Toggle"))
 
-local mason_registry = require("mason-registry")
----get binary path install by mason
----@param lsp_name string
----@param bin_name string
----@return string
-local function get_mason_lsp_bin_path(lsp_name, bin_name)
-  local is_win32 = vim.fn.has("win32") == 1
-  if is_win32 then
-    return mason_registry.get_package(lsp_name):get_install_path() .. "/" .. bin_name
-  else
-    return vim.fn.stdpath("data") .. "/mason/bin/" .. bin_name
-  end
-end
-
--- rustaceanvim
-vim.g.rustaceanvim = {
-  server = {
-    cmd = function()
-      local lsp_name = "rust-analyzer"
-      local ra_bin = mason_registry.is_installed(lsp_name) and get_mason_lsp_bin_path(lsp_name, lsp_name)
-        or "rust-analyzer"
-      return { ra_bin }
-    end,
-    on_attach = function(client, bufnr)
-      if client.supports_method("textDocument/formatting") then
-        vim.keymap.set("n", "<space>f", function()
-          lsp_format(bufnr)
-        end, { buffer = bufnr, desc = "lsp: Format" })
-      end
-      if client.supports_method("textDocument/rangeFormatting") then
-        vim.keymap.set("x", "<space>f", function()
-          lsp_format(bufnr)
-        end, { buffer = bufnr, desc = "lsp: Format" })
-      end
-    end,
-    capabilities = capabilities,
-  },
-}
