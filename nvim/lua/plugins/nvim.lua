@@ -1,6 +1,12 @@
+local is_windows = vim.fn.has("win32") == 1
+
 return {
-  -- { 'nvim-telescope/telescope-fzf-native.nvim', build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release && cmake --install build --prefix build' },
-  { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+  {
+    "nvim-telescope/telescope-fzf-native.nvim",
+    build = is_windows
+        and "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release && cmake --install build --prefix build"
+      or "make",
+  },
   {
     "nvim-telescope/telescope.nvim",
     tag = "0.1.5",
@@ -48,9 +54,9 @@ return {
     "mrcjkb/rustaceanvim",
     version = "^8", -- Recommended
     lazy = false, -- This plugin is already lazy
-    config = function ()
+    config = function()
       require("configs.rustaceanvim")
-    end
+    end,
   },
   {
     "saecki/crates.nvim",
