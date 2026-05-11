@@ -2,18 +2,17 @@ local is_windows = vim.fn.has("win32") == 1
 
 return {
   {
-    "nvim-telescope/telescope-fzf-native.nvim",
-    build = is_windows
-        and "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release && cmake --install build --prefix build"
-      or "make",
-  },
-  {
     "nvim-telescope/telescope.nvim",
-    tag = "0.1.5",
-    -- or	, branch = '0.1.x',
+    version = "*",
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-telescope/telescope-file-browser.nvim",
+      {
+        "nvim-telescope/telescope-fzf-native.nvim",
+        build = is_windows
+            and "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release && cmake --install build --prefix build"
+          or "make",
+      },
     },
     config = function()
       require("configs.telescope")
