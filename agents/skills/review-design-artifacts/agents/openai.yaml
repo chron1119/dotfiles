@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Design Artifacts"
+  short_description: "Review design docs, ADRs, and implementation plans"
+  default_prompt: "Use $review-design-artifacts to review this design doc, ADR, or implementation plan for risks and gaps."
