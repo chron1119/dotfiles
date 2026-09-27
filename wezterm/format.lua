@@ -4,6 +4,14 @@ local function BaseName(s)
 	return string.gsub(s, "(.*[/\\])(.*)", "%2")
 end
 
+local function TabTitle(tab)
+	if tab.tab_title and tab.tab_title ~= "" then
+		return tab.tab_title
+	end
+	local title = tab.active_pane.title
+	return BaseName(title and title ~= "" and title or "WezTerm")
+end
+
 wezterm.on("format-window-title", function(tab)
 	local title = tab.active_pane.foreground_process_name
 	if not title or title == "" then
@@ -25,14 +33,16 @@ wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_wid
 
 	local bg = hover and HOVER_COLOR or BACK_COLOR[index]
 	local zoomed = tab.active_pane.is_zoomed and "🔎 " or " "
+	local prefix = HEADER .. zoomed
+	local title = wezterm.truncate_right(TabTitle(tab), math.max(0, max_width - wezterm.column_width(prefix)))
 
 	return {
 		{ Foreground = { Color = SYMBOL_COLOR[index] } },
 		{ Background = { Color = bg } },
-		{ Text = HEADER .. zoomed },
+		{ Text = prefix },
 
 		{ Foreground = { Color = FONT_COLOR[index] } },
 		{ Background = { Color = bg } },
-		{ Text = BaseName(tab.active_pane.title) },
+		{ Text = title },
 	}
 end)
