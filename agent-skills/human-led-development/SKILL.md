@@ -23,7 +23,7 @@ description: 人間が重要な要件・設計・受け入れ判断を担い、A
 ## 工程別の支援
 
 - Requirement / Spec / Plan: [上流工程](references/planning.md) を読む。依頼に応じて案を示し、重要な判断は人間が行う。未決事項を事実として補完しない。
-- Implement: [実装支援](references/implementation.md) を読む。AIへの委任範囲は依頼に従い、期待値はSpecや利用場面と照合する。TDDが選ばれた場合は利用可能な `tdd` Skillを別途参照する。
+- Implement: [実装支援](references/implementation.md) を読む。AIへの委任範囲は依頼に従い、期待値はSpecや利用場面と照合する。TDDが選ばれた場合は `development-tdd` Skillを別途読み込む。
 - Acceptance: [受け入れと変更管理](references/acceptance.md) を読む。品質と未検証事項を確認し、人間の最終判断に必要な材料を示す。
 - 工程にかかわらず仕様変更や差し戻しが発生した場合も `references/acceptance.md` の変更表を読む。
 
