@@ -47,8 +47,8 @@ Read `references/review-checklists.md` when the review needs broader coverage or
 
 Apply these additional checks only when the user or project adopts human-led, AI-assisted development. Preserve ordinary review behavior elsewhere.
 
-- Check that requirements map to externally observable specifications, testable acceptance criteria, and planned implementation/verification tasks.
+- For the scope and risk of the change, check that requirements map to observable specifications, testable acceptance criteria, and implementation/verification tasks. Do not require separate documents for every small change.
 - Spec normally covers external behavior; require further design decisions only where scale, complexity, or risk makes them necessary. Do not demand detailed internal design for every feature.
-- Check that Plan leaves meaningful decisions to the human and identifies TDD scope. Exceptions should name the affected part, reason, and alternative verification; do not treat TDD as universally mandatory.
+- Check that the human retains important requirements and design decisions, while implementation and tests may be delegated to AI. If TDD was selected, check its scope; otherwise assess the agreed verification plan without requiring TDD exceptions.
 - Distinguish changes within approved Spec from changes to behavior, acceptance criteria, or design already recorded in Spec. The latter require updating Spec; purpose or scope changes return to Requirement.
-- Check that quality evidence and human understanding are separate acceptance concerns and approval state is explicit. Do not invent approvals or force extra approvers for a self-approved project.
+- Check that quality evidence, unverified items, target version, and human approval state are explicit. Learning or understanding checks belong to optional learning support, not the quality gate. Do not invent approvals or force extra approvers for a self-approved project.

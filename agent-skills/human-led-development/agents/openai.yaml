@@ -1,4 +1,4 @@
 interface:
   display_name: "人間主体の開発支援"
-  short_description: "人間の理解と技術力向上を重視し、五工程と原則TDDで開発を支援する"
-  default_prompt: "$human-led-development を使い、学習目標と現在の工程を確認して開発を支援してください。"
+  short_description: "重要な要件・設計・受け入れ判断を人間が担い、AIに実装・検証を委任できる開発を支援する"
+  default_prompt: "$human-led-development を使い、対象作業と承認済みの判断・未決事項を確認して開発を支援してください。学習支援は明示的に希望された場合、TDDは選択された場合だけ適用してください。"

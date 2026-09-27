@@ -54,8 +54,7 @@ Use severity labels sparingly:
 
 Apply these additional checks only when the user or project adopts human-led, AI-assisted development. Preserve ordinary review behavior elsewhere.
 
-- Read the applicable Spec, acceptance criteria, and TDD exceptions when available. Check expected values against requirements or domain examples, not only the implementation.
-- Check observable behavior and meaningful regression coverage. For TDD exceptions, report missing alternative verification when material; an approved exception alone is not a defect.
-- Do not infer that Red → Green → Refactor occurred from the final code or passing tests. Use recorded or observed evidence; otherwise mark process history unverified without demanding every cycle log.
-- Separate correctness findings from optional learning questions. Do not infer the implementer's understanding from code quality or provide unsolicited complete rewrites in a learning-oriented review.
-- Code review does not replace human acceptance or understanding confirmation. Do not edit implementation unless requested.
+- Read the applicable Spec, acceptance criteria, and agreed test scope when available. Check expected values against requirements or domain examples, not only the implementation.
+- Check observable behavior and meaningful regression coverage. If TDD was selected and a part was exempted, report missing alternative verification when material. Do not treat TDD as universally required or infer Red → Green → Refactor from passing tests.
+- Focus on quality findings. Only include learning questions or understanding feedback when the user explicitly asks for learning support; do not infer the implementer's understanding from code quality.
+- Code review does not replace human acceptance or `merge-readiness`. Do not edit implementation unless requested.
