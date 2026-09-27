@@ -17,11 +17,5 @@ return {
         end
       end),
     },
-    -- left click show title bar
-    -- {
-    --   event = { Down = { streak = 1, button = "Left" } },
-    --   mods = "NONE",
-    --   action = act.EmitEvent("show-title-bar")
-    -- }
   },
 }

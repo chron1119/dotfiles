@@ -5,7 +5,11 @@ local function BaseName(s)
 end
 
 wezterm.on("format-window-title", function(tab)
-	return BaseName(tab.active_pane.foreground_process_name)
+	local title = tab.active_pane.foreground_process_name
+	if not title or title == "" then
+		title = tab.active_pane.title
+	end
+	return BaseName(title and title ~= "" and title or "WezTerm")
 end)
 
 local HEADER = ""
