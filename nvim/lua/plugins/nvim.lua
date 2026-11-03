@@ -19,12 +19,11 @@ return {
     end,
   },
   {
-    "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate",
+    "romus204/tree-sitter-manager.nvim",
+    dependencies = {}, -- tree-sitter CLI must be installed system-wide
     config = function()
-      require("configs.nvim-treesitter")
+      require("configs.tree-sitter-manager")
     end,
-    branch = "main",
   },
   "sainnhe/everforest",
   "tomasiser/vim-code-dark",
@@ -126,7 +125,6 @@ return {
   {
     "nvimdev/lspsaga.nvim",
     dependencies = {
-      "nvim-treesitter/nvim-treesitter",
       "nvim-tree/nvim-web-devicons",
     },
   },
@@ -281,7 +279,6 @@ return {
   },
   {
     "Wansmer/treesj",
-    dependencies = { "nvim-treesitter/nvim-treesitter" }, -- if you install parsers with `nvim-treesitter`
     config = function()
       require("configs.treesj")
     end,
@@ -344,7 +341,6 @@ return {
     dependencies = { -- optional packages
       "ray-x/guihua.lua",
       "neovim/nvim-lspconfig",
-      "nvim-treesitter/nvim-treesitter",
     },
     config = function()
       require("configs.go")
