@@ -11,7 +11,7 @@ local config = wezterm.config_builder()
 config.color_scheme = "Firefly Traditional"
 
 -- 背景の透過率
-config.window_background_opacity = 0.7
+config.window_background_opacity = 0.85
 local host_env = wezterm.target_triple
 local is_windows = host_env:find("windows", 1, true) ~= nil
 local is_macos = host_env:find("apple-darwin", 1, true) ~= nil
@@ -41,7 +41,7 @@ elseif is_linux then
 	config.default_prog = { "bash", "-l" }
 elseif is_macos then
 	-- 背景のぼかし
-	config.macos_window_background_blur = 1
+	config.macos_window_background_blur = 20
 end
 
 -- タブバーを背景と同じ色にする
