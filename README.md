@@ -12,6 +12,7 @@ Neovim、WezTerm、Starship、Windows Terminal の設定を中心に、Linux・m
 | [`starship.toml`](starship.toml) | OS・ディレクトリ・Git・言語バージョン・時刻などを表示するプロンプト |
 | [`WinTerm/setting.json`](WinTerm/setting.json) | Windows Terminal のプロファイル、フォント、配色、キー操作 |
 | [`.tmux.conf`](.tmux.conf) | tmux のペイン操作、vi 形式のコピー操作、ステータス表示 |
+| [`claude/status-line.sh`](claude/status-line.sh) | Claude Code のステータスライン（モデル・コンテキスト使用率・利用上限）を出力するスクリプト |
 | [`agent-skills/`](agent-skills/) | AI エージェント向けの共通ルールと用途別スキル |
 | [`scripts/`](scripts/) | Agent Skills をシンボリックリンクで配置するスクリプト |
 | [`AGENTS.md`](AGENTS.md) | このリポジトリを編集する AI エージェント向けの作業方針 |
@@ -31,6 +32,7 @@ Neovim、WezTerm、Starship、Windows Terminal の設定を中心に、Linux・m
 - **フォント**: Starship・Neovim・Windows Terminal のアイコン表示には Nerd Font 対応フォントを用意してください。WezTerm は Nerd Font の記号を同梱しているため、Linux でフォントを指定していなくても多くのアイコンを表示できます。
   - WezTerm の Windows・macOS 向け設定は `Hack Nerd Font` と `源柔ゴシック等幅` を指定しています。
   - Windows Terminal は `HackGen Console NF` を指定しています。
+- **Claude Code のステータスライン**: Bash と `jq` が必要です。`jq` がない場合は何も出力せず、ステータスラインを表示しません。
 - **Agent Skills の配置**: Python 3（構文上の下限は 3.7。3.7 での動作は未検証）。Windows ではシンボリックリンク作成のため、開発者モードまたは適切な権限も必要です。
 
 ## 設定の配置
@@ -50,9 +52,21 @@ ln -s "$DOTFILES/nvim" "$CONFIG_HOME/nvim"
 ln -s "$DOTFILES/wezterm" "$CONFIG_HOME/wezterm"
 ln -s "$DOTFILES/starship.toml" "$CONFIG_HOME/starship.toml"
 ln -s "$DOTFILES/.tmux.conf" "$HOME/.tmux.conf"
+
+mkdir -p "$HOME/.claude"
+ln -s "$DOTFILES/claude/status-line.sh" "$HOME/.claude/status-line.sh"
 ```
 
 必要な `ln` コマンドだけを実行してください。既存のディレクトリがある場合、`ln` がその中にリンクを作ることもあるため、配置先が存在しないことを事前に確認してください。
+
+Claude Code のステータスラインは、スクリプトを配置したうえで `~/.claude/settings.json` に次の項目を追加して有効にします。`settings.json` は Claude Code や連携アプリが自動で書き換え、端末固有の hooks なども含むため、このリポジトリでは管理せず各端末で編集してください。
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "~/.claude/status-line.sh"
+}
+```
 
 Starship は設定ファイルの配置だけでなく、シェル側の初期化も必要です。利用するシェルの設定ファイルに、該当する行を追加してください。
 
@@ -73,6 +87,8 @@ eval "$(starship init zsh)"
 | `nvim/` | `$env:LOCALAPPDATA\nvim` |
 | `wezterm/` | `$HOME\.config\wezterm` |
 | `starship.toml` | `$HOME\.config\starship.toml` |
+
+`claude/status-line.sh` は Bash スクリプトのため、Windows では Git Bash などの Bash 環境と `jq` が必要です。Windows での動作は未検証です。
 
 WezTerm は `wezterm.lua` だけでなく、同じディレクトリにある Lua モジュールも必要です。既存の `$HOME\.wezterm.lua` など、優先される設定がある場合はそちらも確認してください。
 
@@ -120,6 +136,19 @@ LSP 設定は Mason のレジストリを更新し、指定された未導入の
 Prefix は既定の **`Ctrl + b`** です。Prefix に続けて `|` で左右分割、`-` で上下分割、`h/j/k/l` でペイン移動、`H/J/K/L` でサイズ変更、`r` で再読み込みします。
 
 マウス操作と vi 形式のコピー操作を有効にし、OSC 52 によるクリップボード連携を設定しています。`tmux-256color` の terminfo と、利用するターミナル側の対応も必要です。
+
+### Claude Code
+
+`claude/status-line.sh` は、Claude Code が標準入力に渡す JSON から次の形式の 1 行を出力します。
+
+```text
+[モデル名:effort] 📁 ディレクトリ名 | 34% context | 5h 12% used/reset 2026-01-01 12:00, 7d 40% used/reset 2026-01-05 09:00
+```
+
+- `jq` がない場合は何も出力せずに終了します。`settings.json` に設定したままでも、エラーは表示されません。
+- 利用上限（`rate_limits`）が渡されない場合は、その部分を省略します。
+- リセット時刻の変換は GNU `date`（Linux）と BSD `date`（macOS）の両方に対応しています。
+- `settings.json` は管理対象外です。配置方法は「設定の配置」を参照してください。
 
 ## Agent Skills
 
@@ -199,6 +228,8 @@ $Preview = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToStri
 - **Neovim**: 通常起動と、関連する場合は VSCode Neovim 内で変更した機能を確認してください。必要に応じて `:checkhealth` を使用します。通常起動はプラグイン取得や Mason のインストールを起こす場合があります。
 - **WezTerm / tmux**: 設定再読み込み時のエラーと対象操作を確認してください。tmux は Prefix + `r` で再読み込みできます。
 - **配置スクリプト**: 実適用のテストも一時ディレクトリで行い、新規リンク、同じリンクへの再実行、異なるリンクの競合、`--force`、通常ファイル / ディレクトリの保護、`SKILL.md` がないディレクトリの扱いを確認してください。Windows の権限エラー（WinError 1314）は、開発者モードまたは適切な権限で対処します。
+- **Claude Code のステータスライン**: `bash -n claude/status-line.sh` で構文を確認し、サンプルの JSON を標準入力に渡して出力を確認してください。`rate_limits` がない入力も確認します。
+  - 例: `echo '{"model":{"display_name":"Opus"},"workspace":{"current_dir":"/tmp/x"}}' | claude/status-line.sh`
 - **JSON / TOML / 文書**: 構文、パス、リンク、コマンド例と実装との整合性を確認してください。文書だけの変更でアプリを起動する必要はありません。
 
 `lazy-lock.json`、`.gitconfig`、`.sdkmanrc`、`.DS_Store`、`old` は `.gitignore` の対象です。ローカルに存在するファイルが、必ずしもリポジトリで管理されているとは限りません。認証情報や個別環境の秘密情報は追加しないでください。
