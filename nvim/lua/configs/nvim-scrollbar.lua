@@ -1,3 +1,6 @@
-require("scrollbar").setup()
-require("scrollbar.handlers.search").setup()
-require("scrollbar.handlers.gitsigns").setup()
+-- v2: handlers は providers に統合された。search はデフォルトで有効（hlslens 不要）
+require("scrollbar").setup({
+  providers = {
+    gitsigns = true,
+  },
+})
