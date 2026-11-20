@@ -22,6 +22,8 @@ return {
   },
   {
     "kevinhwang91/nvim-hlslens",
+    -- 通常起動では起動時に読み込み、検索レンズを常に有効にする。VSCode では keys で遅延読み込み
+    lazy = require("utils").is_vscode(),
     config = true,
     keys = {
       {

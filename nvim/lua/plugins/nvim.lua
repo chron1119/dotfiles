@@ -166,7 +166,6 @@ return {
       require("configs.nvim-scrollbar")
     end,
     dependencies = {
-      "kevinhwang91/nvim-hlslens",
       "lewis6991/gitsigns.nvim",
     },
   },
