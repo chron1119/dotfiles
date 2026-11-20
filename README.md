@@ -11,7 +11,7 @@ Neovim、WezTerm、Starship、Windows Terminal の設定を中心に、Linux・m
 | [`wezterm/`](wezterm/) | WezTerm の表示、キー・マウス操作、ステータス、イベント |
 | [`starship.toml`](starship.toml) | OS・ディレクトリ・Git・言語バージョン・時刻などを表示するプロンプト |
 | [`WinTerm/setting.json`](WinTerm/setting.json) | Windows Terminal のプロファイル、フォント、配色、キー操作 |
-| [`.tmux.conf`](.tmux.conf) | tmux のペイン操作、vi 形式のコピー操作、ステータス表示 |
+| [`.tmux.conf`](.tmux.conf) | tmux のペイン操作、vi 形式のコピー操作、ステータス表示、プラグイン（TPM） |
 | [`claude/status-line.py`](claude/status-line.py) | Claude Code のステータスライン（モデル・コンテキスト使用率・利用上限）を出力するスクリプト |
 | [`agent-skills/`](agent-skills/) | AI エージェント向けの共通ルールと用途別スキル |
 | [`scripts/`](scripts/) | Agent Skills をシンボリックリンクで配置するスクリプト |
@@ -29,6 +29,7 @@ Neovim、WezTerm、Starship、Windows Terminal の設定を中心に、Linux・m
   - クリップボード連携には、OS に合ったクリップボードプロバイダが必要です。
 - **WezTerm / Starship / Windows Terminal / tmux**: 使用するものを別途インストールしてください。
   - WezTerm は Windows で `pwsh -Login`、Linux で `bash -l` を起動します。
+  - tmux のプラグインを使う場合は、TPM の導入とプラグインの取得に Git とネットワーク接続が必要です。
 - **フォント**: Starship・Neovim・Windows Terminal のアイコン表示には Nerd Font 対応フォントを用意してください。WezTerm は Nerd Font の記号を同梱しているため、Linux でフォントを指定していなくても多くのアイコンを表示できます。
   - WezTerm の Windows・macOS 向け設定は `Hack Nerd Font` と `源柔ゴシック等幅` を指定しています。
   - Windows Terminal は `HackGen Console NF` を指定しています。
@@ -139,6 +140,16 @@ LSP 設定は Mason のレジストリを更新し、指定された未導入の
 Prefix は既定の **`Ctrl + b`** です。Prefix に続けて `|` で左右分割、`-` で上下分割、`h/j/k/l` でペイン移動、`H/J/K/L` でサイズ変更、`r` で再読み込みします。
 
 マウス操作と vi 形式のコピー操作を有効にし、OSC 52 によるクリップボード連携を設定しています。`tmux-256color` の terminfo と、利用するターミナル側の対応も必要です。
+
+プラグインは [TPM](https://github.com/tmux-plugins/tpm) で管理し、`tmux-resurrect`（セッションの保存・復元）と `tmux-continuum`（定期的な自動保存）を使用します。`@continuum-restore` を有効にしているため、tmux サーバーの起動時に前回保存したセッションを自動で復元します。
+
+TPM は自動では導入しません。`~/.tmux/plugins/tpm` がない場合はプラグインを読み込まずに起動します（エラーにはなりません）。使用する場合は次の手順で導入してください。
+
+```sh
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+
+clone 後に tmux を起動（起動中なら Prefix + `r` で再読み込み）し、Prefix + `I` でプラグインをインストールします。更新は Prefix + `U` です。
 
 ### Claude Code
 
