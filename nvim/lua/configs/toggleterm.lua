@@ -1,9 +1,6 @@
 local toggleterm = require("toggleterm")
-toggleterm.setup({
-  on_open = function()
-    vim.cmd("startinsert")
-  end,
-})
+-- 開いたときのモードは persist_mode（既定）で、閉じたときのモードを復元する
+toggleterm.setup({})
 
 local wk = require("which-key")
 
