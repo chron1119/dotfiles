@@ -5,7 +5,7 @@ return {
         callSnippet = "Replace",
       },
       diagnostics = {
-        global = { "vim" },
+        globals = { "vim" },
       },
     },
   },

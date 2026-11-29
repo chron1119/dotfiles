@@ -73,7 +73,7 @@ wk.add({
   { "<leader>f", group = "Telescope Find" },
   {
     "<leader>fB",
-    ":Telescope file_browser path=%:p:help select_buffer=true<CR>",
+    ":Telescope file_browser path=%:p:h select_buffer=true<CR>",
     desc = "Open File Browser With Current Buffer",
   },
   {
@@ -95,6 +95,6 @@ wk.add({
   { "<leader>fr", ":Telescope registers<cr>", desc = "Find Register" },
   { "<leader>fv", ":Telescope vim_options<cr>", desc = "Find Vim Option" },
   { "<leader>g", group = "Telescope Git" },
-  { "<leader>gl", ":Telescope git_status<cr>", desc = "Git Log" },
-  { "<leader>gs", ":Telescope git_commits<cr>", desc = "Git Status" },
+  { "<leader>gl", ":Telescope git_status<cr>", desc = "Git Status" },
+  { "<leader>gs", ":Telescope git_commits<cr>", desc = "Git Log" },
 })

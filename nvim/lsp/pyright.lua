@@ -2,7 +2,7 @@ return {
   settings = {
     pyright = {
       -- using Ruff's import organaizer
-      disableOrgnizeImports = true,
+      disableOrganizeImports = true,
     },
     python = {
       analysis = {

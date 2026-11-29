@@ -1,4 +1,3 @@
-local is_mapped = false
 require("gitsigns").setup({
   signs = {
     add = { text = " │" },
@@ -38,16 +37,14 @@ require("gitsigns").setup({
     row = 0,
     col = 1,
   },
-  on_attach = function(_)
-    if is_mapped then
-      return
-    end
-    is_mapped = true
+  -- Git 管理下のバッファにだけ割り当てる
+  on_attach = function(bufnr)
     local gs = package.loaded.gitsigns
 
     local map = vim.keymap.set
     local function opts(options, desc)
       options.desc = "gitsigns: " .. desc
+      options.buffer = bufnr
       return options
     end
     ---expr = true and desc
@@ -111,8 +108,8 @@ require("gitsigns").setup({
 
     local wk = require("which-key")
     wk.add({
-      { "<leader>h", group = "Gitsigns", mode = { "n", "v" } },
-      { "<leader>t", group = "Gitsigns Toggle", mode = { "n", "v" } },
+      { "<leader>h", group = "Gitsigns", mode = { "n", "v" }, buffer = bufnr },
+      { "<leader>t", group = "Gitsigns Toggle", mode = { "n", "v" }, buffer = bufnr },
     })
   end,
 })

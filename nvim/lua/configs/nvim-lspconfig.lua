@@ -18,7 +18,6 @@ local servers = {
   "lua_ls",
   -- "jdtls",
   "ruff",
-  "rust_analyzer",
   "html",
   "emmet_ls",
   "vue_ls",
@@ -32,8 +31,12 @@ local servers = {
   "cspell_ls",
   "markdown_oxide",
 }
+-- インストールのみ行うサーバー。rust-analyzer は rustaceanvim が起動するため enable しない
+local install_only_servers = {
+  "rust_analyzer",
+}
 local packages = {}
-for _, lspcfg_name in ipairs(servers) do
+for _, lspcfg_name in ipairs(vim.list_extend(vim.list_slice(servers), install_only_servers)) do
   local lsp = lspconfig_to_pkg[lspcfg_name] or lspcfg_name
   table.insert(packages, lsp)
 end
@@ -49,6 +52,11 @@ mason_registry.refresh(function()
     end
   end
 end)
+
+-- すべてのサーバーに nvim-cmp 用の capabilities を渡す
+vim.lsp.config("*", {
+  capabilities = require("cmp_nvim_lsp").default_capabilities(),
+})
 
 for _, lsp_name in ipairs(servers) do
   vim.lsp.enable(lsp_name)
@@ -77,7 +85,6 @@ end
 
 -- cspell_ls
 -- vim.lsp.enable("cspell_ls")
-
 
 local null_ls = require("null-ls")
 require("mason-null-ls").setup({
@@ -135,7 +142,6 @@ wk.add({
   { "<space>,", "<cmd>Lspsaga finder<CR>", desc = "LSP: Open LspSaga Finder" },
 })
 
-local is_mapped_lsp = false
 -- Use LspAttach autocommand to only map the following keys
 -- after the language server attaches to the current buffer
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -144,24 +150,20 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Enable completion triggered by <c-x><c-o>
     vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
 
-    if is_mapped_lsp then
-      return
-    end
-    is_mapped_lsp = true
+    -- LSP が接続したバッファにだけ割り当てる
     wk.add({
-      { "gd", "<cmd>Lspsaga goto_definition<CR>", desc = "LSP: goto definition" },
-      { "gD", "<cmd>Lspsaga peek_definition<CR>", desc = "LSP: peek definition" },
-      { "K", "<cmd>Lspsaga hover_doc<CR>", desc = "LSP: hover doc" },
-      { "<C-m>", "<cmd>lua vim.lsp.buf.signature_help()<CR>", desc = "LSP: signature help" },
-      { "<space>r", group = "LSP: rename" },
-      { "<space>rn", "<cmd>Lspsaga rename<CR>", desc = "LSP: rename" },
-      { "<space>c", group = "LSP: Code Action" },
-      { "<space>ca", "<cmd>Lspsaga code_action<CR>", desc = "LSP: code action", mode = "nv" },
-      { "gr", "<cmd>lua vim.lsp.buf.references()<CR>", desc = "LSP: references" },
-      { "ge", "<cmd>Lspsaga show_line_diagnostics<CR>", desc = "LSP: show line diagnostics" },
-      { "<space>o", "<cmd>Lspsaga outline<CR>", desc = "LSP: outline" },
       {
         buffer = ev.buf,
+        { "gd", "<cmd>Lspsaga goto_definition<CR>", desc = "LSP: goto definition" },
+        { "gD", "<cmd>Lspsaga peek_definition<CR>", desc = "LSP: peek definition" },
+        { "K", "<cmd>Lspsaga hover_doc<CR>", desc = "LSP: hover doc" },
+        { "<space>r", group = "LSP: rename" },
+        { "<space>rn", "<cmd>Lspsaga rename<CR>", desc = "LSP: rename" },
+        { "<space>c", group = "LSP: Code Action" },
+        { "<space>ca", "<cmd>Lspsaga code_action<CR>", desc = "LSP: code action", mode = "nv" },
+        { "gr", "<cmd>lua vim.lsp.buf.references()<CR>", desc = "LSP: references" },
+        { "ge", "<cmd>Lspsaga show_line_diagnostics<CR>", desc = "LSP: show line diagnostics" },
+        { "<space>o", "<cmd>Lspsaga outline<CR>", desc = "LSP: outline" },
         { "<space>w", group = "LSP: workspace" },
         { "<space>wa", vim.lsp.buf.add_workspace_folder, desc = "LSP: add workspace folder" },
         { "<space>wr", vim.lsp.buf.remove_workspace_folder, desc = "LSP: remove workspace folder" },
@@ -195,22 +197,10 @@ require("mason-nvim-dap").setup({
   ensure_installed = { "python", "js", "javadbg", "javatest" },
   automatic_installation = false,
   handlers = {
+    -- python も含め、Mason で導入したアダプターを使う既定の設定にする
     function(config)
       require("mason-nvim-dap").default_setup(config)
     end,
-    python = function(config)
-      config.adapters = {
-        type = "executable",
-        command = "/usr/bin/python3",
-        args = {
-          "-m",
-          "debugpy.adapter",
-        },
-        require("mason-nvim-dap").default_setup(config),
-      }
-    end,
-    javadbg = nil,
-    javatest = nil,
   },
 })
 
@@ -265,4 +255,3 @@ end
 map("n", "<space>d", function()
   dapui.toggle()
 end, dapui_opts("Toggle"))
-
