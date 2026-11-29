@@ -1,7 +1,5 @@
 local toggleterm = require("toggleterm")
 toggleterm.setup({
-  -- open_mapping = { [[<c-\>]], [[<c-¥>]] },
-  open_mapping = {},
   on_open = function()
     vim.cmd("startinsert")
   end,
@@ -9,55 +7,17 @@ toggleterm.setup({
 
 local wk = require("which-key")
 
-local Terminal = require("toggleterm.terminal").Terminal
----@type Terminal[]
-local terms = {}
+local terminal_api = require("toggleterm.terminal")
+local Terminal = terminal_api.Terminal
 
 ---@param direction string
 local function toggle_term(direction)
-  local count = vim.v.count1
-
-  ---@type Terminal
-  local terminal
-  local is_new_term = true
-  for _, term in ipairs(terms) do
-    if term.count == count then
-      is_new_term = false
-      terminal = term
-      break
-    end
-  end
-
-  if is_new_term then
-    terminal = Terminal:new({
-      hidden = true,
-      count = count,
-      direction = direction
-    })
-    table.insert(terms, terminal)
-  elseif not (terminal.direction == direction) then
-    terminal.direction = direction
+  -- 同じ番号のターミナルがあれば、Terminal:new() は既存のものを返す
+  local terminal = Terminal:new({ count = vim.v.count1, direction = direction })
+  if terminal:is_open() and terminal.direction ~= direction then
     terminal:close()
   end
-  terminal:toggle()
-end
-
-local function toggle_term_all()
-  local is_any_open = false
-  for _, term in ipairs(terms) do
-    if term:is_open() then
-      is_any_open = true
-      break
-    end
-  end
-
-  for _, term in ipairs(terms) do
-    if is_any_open then
-      term:close()
-    else
-      term:open()
-    end
-  end
+  terminal:toggle(nil, direction)
 end
 
 local function toggle_horizontal_term()
@@ -75,7 +35,6 @@ wk.add({
   { "<C-\\>", toggle_horizontal_term },
   { "<M-t>", toggle_horizontal_term },
   { "<M-d>", toggle_float_term },
-  -- { "<C-c>", toggle_term_all },
 })
 
 local function set_terminal_keymap()
@@ -97,7 +56,7 @@ vim.api.nvim_create_autocmd({ "TermOpen" }, {
 })
 
 local function close_term_all()
-  for _, term in ipairs(terms) do
+  for _, term in ipairs(terminal_api.get_all()) do
     term:close()
   end
 end
