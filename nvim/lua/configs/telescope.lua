@@ -1,4 +1,3 @@
-local themes = require("telescope.themes")
 local actions = require("telescope.actions")
 local telescope = require("telescope")
 local trouble = require("trouble.sources.telescope")
@@ -22,7 +21,10 @@ telescope.setup({
       "--line-number",
       "--column",
       "--smart-case",
-      "-uu",
+      -- 隠しファイルは含め、.git と .gitignore の対象は除く
+      "--hidden",
+      "--glob",
+      "!**/.git/*",
     },
     mappings = {
       i = {
@@ -52,6 +54,13 @@ telescope.load_extension("fzf")
 local wk = require("which-key")
 wk.add({
   { "<leader>/", ":Telescope live_grep<cr>", desc = "Live Grep Text" },
+  {
+    "<leader>?",
+    function()
+      require("telescope.builtin").live_grep({ additional_args = { "--no-ignore" } })
+    end,
+    desc = "Live Grep Text (Include Ignored Files)",
+  },
   { "<leader><space>", ":Telescope buffers<cr>", desc = "Find Buffer" },
   { "<leader>f", group = "Telescope Find" },
   {
