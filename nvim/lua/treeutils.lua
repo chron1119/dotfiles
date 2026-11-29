@@ -1,10 +1,11 @@
 local api = require("nvim-tree.api")
 local openfile = require("nvim-tree.actions.node.open-file")
-local actions = require("telescope.actions")
-local action_state = require("telescope.actions.state")
 local M = {}
 
-local view_selection = function(prompt_bufnr, map)
+local view_selection = function(prompt_bufnr, _)
+  -- telescope を遅延読み込みするため、使うときに読み込む
+  local actions = require("telescope.actions")
+  local action_state = require("telescope.actions.state")
   actions.select_default:replace(function()
     actions.close(prompt_bufnr)
     local selection = action_state.get_selected_entry()

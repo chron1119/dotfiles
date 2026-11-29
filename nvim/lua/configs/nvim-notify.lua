@@ -23,8 +23,7 @@ notify.setup({
 })
 vim.notify = notify
 
-local telescope = require("telescope")
-telescope.load_extension("notify")
+-- telescope を遅延読み込みするため、使うときに読み込む（拡張は初回アクセス時に読み込まれる）
 vim.keymap.set("n", "<leader>fn", function()
-  telescope.extensions.notify.notify()
-end, {})
+  require("telescope").extensions.notify.notify()
+end, { desc = "Find Notification" })

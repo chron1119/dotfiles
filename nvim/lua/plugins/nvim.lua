@@ -4,6 +4,24 @@ return {
   {
     "nvim-telescope/telescope.nvim",
     version = "*",
+    cmd = "Telescope",
+    -- 最初のキー入力で読み込む。割り当ての本体は configs/telescope.lua にある
+    keys = {
+      "<leader>/",
+      "<leader>?",
+      "<leader><space>",
+      "<leader>fF",
+      "<leader>fN",
+      "<leader>fc",
+      "<leader>ff",
+      "<leader>fh",
+      "<leader>fk",
+      "<leader>fo",
+      "<leader>fr",
+      "<leader>fv",
+      "<leader>gl",
+      "<leader>gs",
+    },
     dependencies = {
       "nvim-lua/plenary.nvim",
       {
@@ -56,6 +74,7 @@ return {
   {
     "saecki/crates.nvim",
     tag = "stable",
+    event = { "BufRead Cargo.toml" },
     config = function()
       require("configs.crates")
     end,
@@ -120,6 +139,22 @@ return {
       "nvim-neotest/nvim-nio",
       "rcarriga/nvim-dap-ui",
     },
+    -- 最初のキー入力で読み込む。割り当ての本体は configs/dap.lua にある
+    keys = {
+      "<F5>",
+      "<F10>",
+      "<F11>",
+      "<F12>",
+      "<leader>b",
+      "<leader>B",
+      "<leader>lp",
+      "<leader>dr",
+      "<leader>dl",
+      "<space>d",
+    },
+    config = function()
+      require("configs.dap")
+    end,
   },
   {
     "ray-x/lsp_signature.nvim",
@@ -154,6 +189,20 @@ return {
   {
     "folke/trouble.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
+    cmd = "Trouble",
+    -- 最初のキー入力で読み込む。割り当ての本体は configs/trouble.lua にある
+    keys = {
+      "<leader>xX",
+      "<leader>xl",
+      "<leader>xp",
+      "<leader>xq",
+      "<leader>xx",
+      "<leader>xg",
+      "<leader>xG",
+      "<leader>xr",
+      "<leader>xj",
+      "<leader>xk",
+    },
     config = function()
       require("configs.trouble")
     end,
@@ -223,6 +272,8 @@ return {
   },
   {
     "Wansmer/treesj",
+    -- 最初のキー入力で読み込む。割り当ての本体は configs/treesj.lua にある
+    keys = { "<space>m", "<space>j", "<space>s" },
     config = function()
       require("configs.treesj")
     end,
@@ -283,7 +334,6 @@ return {
     config = function()
       require("configs.go")
     end,
-    event = { "CmdlineEnter" },
     ft = { "go", "gomod" },
     -- build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
   },
