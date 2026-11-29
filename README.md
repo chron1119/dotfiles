@@ -247,7 +247,7 @@ $Preview = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToStri
     - StyLua / Selene は PATH になければ Mason の `bin` から探します。見つからない確認は `SKIPPED` と表示し、`--strict` を付けたときだけ失敗として扱います。
     - 変更していない行への指摘も表示されます。上記のとおり、既存の問題と区別してください。
 - **Neovim**: 通常起動と、関連する場合は VSCode Neovim 内で変更した機能を確認してください。必要に応じて `:checkhealth` を使用します。通常起動はプラグイン取得や Mason のインストールを起こす場合があります。
-  - 通常起動の前に、プラグイン単体の動作を隔離して確認できます。`nvim --clean --headless -l` で、インストール済みのプラグイン（lazy.nvim の取得先）と `nvim/` だけを `runtimepath` に追加し、確認に関係しない依存（which-key など）はスタブに置き換えます。プラグインの取得・インストールは起きません。未取得のプラグインは確認できません。
+  - 通常起動の前に、プラグイン単体の動作を隔離して確認できます。`nvim --clean --headless -l` で、インストール済みのプラグイン（lazy.nvim の取得先）と `nvim/` だけを `runtimepath` に追加し、確認に関係しない依存（which-key など）はスタブに置き換えます。プラグインの取得・インストールは起きません。未取得のプラグインは、一時ディレクトリに `git clone` して、同じように `runtimepath` に追加すると確認できます。lazy.nvim の取得先には置かないでください。
 
     ```lua
     -- 例: リポジトリのルートで nvim --clean --headless -l <一時ディレクトリ>/check.lua
@@ -261,7 +261,33 @@ $Preview = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToStri
     print(vim.bo.filetype, vim.api.nvim_eval_statusline(vim.wo.winbar, {}).str)
     ```
 
-    確認用のスクリプトはリポジトリの外（一時ディレクトリなど）に置いてください。キー操作や表示の見え方は確認できないため、必要に応じて通常起動でも確認してください。
+    lazy.nvim の遅延読み込み（`keys` / `cmd` / `event`）は、インストール済みの lazy.nvim を `runtimepath` に追加し、対象のプラグインを `dir` で指定して確認します。`root` と `lockfile` は一時ディレクトリに向けます。lazy.nvim は状態を `stdpath("state")` に、キャッシュを `stdpath("cache")` に書き込むため、`XDG_STATE_HOME` と `XDG_CACHE_HOME` も一時ディレクトリにして実行してください。
+
+    ```lua
+    -- 例: XDG_STATE_HOME=<一時ディレクトリ>/state XDG_CACHE_HOME=<一時ディレクトリ>/cache nvim --clean --headless -l <一時ディレクトリ>/check.lua
+    local data = vim.fn.stdpath("data") .. "/lazy"
+    vim.opt.rtp:prepend(data .. "/lazy.nvim")
+    require("lazy").setup({
+      {
+        dir = data .. "/treesj",
+        name = "treesj",
+        keys = { "<space>m" },
+        config = function()
+          vim.keymap.set("n", "<space>m", function() print("loaded") end)
+        end,
+      },
+    }, {
+      root = "<一時ディレクトリ>/lazy-root",
+      lockfile = "<一時ディレクトリ>/lazy-lock.json",
+      install = { missing = false },
+      checker = { enabled = false },
+      change_detection = { enabled = false },
+      performance = { rtp = { reset = false } },
+    })
+    vim.api.nvim_feedkeys(vim.keycode("<space>m"), "mx", false)
+    ```
+
+    確認用のスクリプトはリポジトリの外（一時ディレクトリなど）に置いてください。端末を経由したキー入力や表示の見え方は確認できないため、必要に応じて通常起動でも確認してください。
 - **WezTerm / tmux**: 設定再読み込み時のエラーと対象操作を確認してください。tmux は Prefix + `r` で再読み込みできます。
 - **配置スクリプト**: 実適用のテストも一時ディレクトリで行い、新規リンク、同じリンクへの再実行、異なるリンクの競合、`--force`、通常ファイル / ディレクトリの保護、`SKILL.md` がないディレクトリの扱いを確認してください。Windows の権限エラー（WinError 1314）は、開発者モードまたは適切な権限で対処します。
 - **Claude Code のステータスライン**: サンプルの JSON を標準入力に渡して出力を確認してください。`rate_limits` がない入力も確認します。
