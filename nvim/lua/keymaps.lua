@@ -67,16 +67,15 @@ if require("utils").is_vscode() then
   end)
 
   -- close all panel and bar
-  map("n", "<leader>z", function ()
+  map("n", "<leader>z", function()
     vscode.action("workbench.action.closeAuxiliaryBar")
     vscode.action("workbench.action.closePanel")
     vscode.action("workbench.action.closeSidebar")
   end)
 
-  map("n", "<leader>t", function ()
+  map("n", "<leader>t", function()
     vscode.action("workbench.action.terminal.toggleTerminal")
   end)
-
 else
   -- insertモードの終了
   map("i", "jj", "<ESC>", { noremap = true, silent = true })

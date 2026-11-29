@@ -1,5 +1,7 @@
--- Declare a global function to retrieve the current directory
-function _G.get_oil_winbar()
+local M = {}
+
+-- Retrieve the current directory for the winbar
+function M.winbar()
   local dir = require("oil").get_current_dir()
   if dir then
     return vim.fn.fnamemodify(dir, ":~")
@@ -25,7 +27,7 @@ require("oil").setup({
     },
   },
   win_options = {
-    winbar = "%!v:lua.get_oil_winbar()",
+    winbar = "%!v:lua.require'configs.oil'.winbar()",
   },
 })
 
@@ -34,3 +36,5 @@ local wk = require("which-key")
 wk.add({
   { "-", "<cmd>Oil<cr>", desc = "Open parent directry" },
 })
+
+return M
