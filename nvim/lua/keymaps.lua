@@ -89,4 +89,10 @@ else
   map("n", "お", "o")
 
   map("i", "<LeftMouse>", "<cmd>stopinsert<cr><LeftMouse>", {})
+
+  -- ウィンドウ移動（ToggleTerm の terminal モードと同じキー）
+  map("n", "<M-h>", "<cmd>wincmd h<cr>", { desc = "Move Left Window" })
+  map("n", "<M-j>", "<cmd>wincmd j<cr>", { desc = "Move Down Window" })
+  map("n", "<M-k>", "<cmd>wincmd k<cr>", { desc = "Move Up Window" })
+  map("n", "<M-l>", "<cmd>wincmd l<cr>", { desc = "Move Right Window" })
 end

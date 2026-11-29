@@ -23,12 +23,6 @@ require("oil").setup({
         end
       end,
     },
-    ["<M-h>"] = {
-      desc = "Toggle hidden view",
-      callback = function()
-        require("oil").toggle_hidden()
-      end,
-    },
   },
   win_options = {
     winbar = "%!v:lua.get_oil_winbar()",
