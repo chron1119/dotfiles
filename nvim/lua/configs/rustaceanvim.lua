@@ -12,8 +12,6 @@ local function get_mason_lsp_bin_path(lsp_name, bin_name)
   end
 end
 
-local lsp_format = require("lsp_utils").lsp_format
-
 -- rustaceanvim
 vim.g.rustaceanvim = {
   server = {
@@ -22,18 +20,6 @@ vim.g.rustaceanvim = {
       local ra_bin = mason_registry.is_installed(lsp_name) and get_mason_lsp_bin_path(lsp_name, lsp_name)
         or "rust-analyzer"
       return { ra_bin }
-    end,
-    on_attach = function(client, bufnr)
-      if client:supports_method("textDocument/formatting") then
-        vim.keymap.set("n", "<space>f", function()
-          lsp_format(bufnr)
-        end, { buffer = bufnr, desc = "lsp: Format" })
-      end
-      if client:supports_method("textDocument/rangeFormatting") then
-        vim.keymap.set("x", "<space>f", function()
-          lsp_format(bufnr)
-        end, { buffer = bufnr, desc = "lsp: Format" })
-      end
     end,
   },
 }

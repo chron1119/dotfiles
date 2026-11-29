@@ -119,7 +119,7 @@ Windows Terminal は「設定」から現在の JSON 設定ファイルを開き
 
 通常起動では Telescope、nvim-tree / Oil、nvim-cmp / LuaSnip、LSP、Git 表示、DAP などを利用します。`utils.is_vscode()` が `vim.g.vscode` を確認し、VSCode Neovim 拡張内での動作を判定します。
 
-LSP 設定は Mason のレジストリを更新し、指定された未導入の言語サーバーを自動インストールします。初回起動後は `:Lazy`、`:Mason`、`:checkhealth` で状態を確認してください。
+LSP 設定は Mason のレジストリを更新し、指定された未導入の言語サーバーと、整形・検査に使うツール（stylua、prettier、selene）を自動インストールします。整形は conform.nvim で行い、Lua は stylua、JavaScript・TypeScript・JSON・YAML・Markdown などは prettier を使います。それ以外のファイルタイプは LSP で整形します。`<space>f` でバッファ全体を整形し、ビジュアルモードでは選択範囲だけを整形します。保存時の自動整形は Go（go.nvim の goimports）だけです。初回起動後は `:Lazy`、`:Mason`、`:checkhealth` で状態を確認してください。
 
 なお、`lua/configs/` にファイルが存在するだけでは有効になりません。実際の読み込み元とプラグイン定義を確認してください。LuaSnip の独自スニペットは、設定ディレクトリ（`stdpath("config")`）の `snippets/` から読み込みます。Java は Neovim では扱わず、jdtls は有効にしていません。
 

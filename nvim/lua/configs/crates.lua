@@ -1,11 +1,13 @@
 require("crates").setup({
-  null_ls = {
+  -- none-ls の代わりに、組み込みの LSP でコードアクションとホバーを提供する
+  lsp = {
     enabled = true,
-    name = "crates.nvim",
+    actions = true,
+    hover = true,
   },
   completion = {
     cmp = {
-      enabled = true
-    }
-  }
+      enabled = true,
+    },
+  },
 })

@@ -39,6 +39,8 @@ for _, lspcfg_name in ipairs(vim.list_extend(vim.list_slice(servers), install_on
   local lsp = lspconfig_to_pkg[lspcfg_name] or lspcfg_name
   table.insert(packages, lsp)
 end
+-- conform.nvim で使うフォーマッタと、scripts/check-lua.sh が使う selene
+vim.list_extend(packages, { "stylua", "selene", "prettier" })
 
 -- mason-registryの内容を取得・同期
 mason_registry.refresh(function()
@@ -81,51 +83,6 @@ end
 
 -- cspell_ls
 -- vim.lsp.enable("cspell_ls")
-
-local null_ls = require("null-ls")
-require("mason-null-ls").setup({
-  ensure_installed = {
-    "stylua",
-    "selene",
-    "prettier",
-    "prettierd",
-  },
-  automatic_installation = false,
-  ignore_methods = {
-    diagnostics = false,
-    formatting = false,
-    hover = false,
-    completion = false,
-    code_actions = false,
-  },
-  handlers = {
-    function() end,
-    stylua = function(source_name, methods)
-      null_ls.register(null_ls.builtins.formatting.stylua)
-    end,
-    selene = function(source_name, methods)
-      null_ls.register(null_ls.builtins.diagnostics.selene)
-    end,
-    prettier = function(source_name, methods)
-      null_ls.register(null_ls.builtins.formatting.prettier.with({
-        extra_filetypes = { "toml" },
-      }))
-    end,
-  },
-})
-
-local on_attach_format = require("lsp_utils").on_attach_format
-
-null_ls.setup({
-  on_attach = on_attach_format,
-  sources = {},
-})
-
--- ruff
-vim.lsp.config("ruff", {
-  settings = {},
-  on_attach = on_attach_format,
-})
 
 local map = vim.keymap.set
 local wk = require("which-key")

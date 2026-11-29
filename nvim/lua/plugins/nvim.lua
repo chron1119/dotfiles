@@ -72,15 +72,10 @@ return {
   "b0o/schemastore.nvim",
   -- 'MunifTanjim/prettier.nvim',
   {
-    "jay-babu/mason-null-ls.nvim",
-    event = { "BufReadPre", "BufNewFile" },
-    dependencies = {
-      "williamboman/mason.nvim",
-      "nvimtools/none-ls.nvim",
-    },
-    -- config = function()
-    --   require("your.null-ls.config") -- require your null-ls config here (example below)
-    -- end,
+    "stevearc/conform.nvim",
+    config = function()
+      require("configs.conform")
+    end,
   },
   {
     "L3MON4D3/LuaSnip",
