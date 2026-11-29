@@ -6,7 +6,6 @@ return {
     version = "*",
     dependencies = {
       "nvim-lua/plenary.nvim",
-      "nvim-telescope/telescope-file-browser.nvim",
       {
         "nvim-telescope/telescope-fzf-native.nvim",
         build = is_windows
@@ -104,7 +103,6 @@ return {
       "hrsh7th/cmp-path",
       "hrsh7th/cmp-cmdline",
       "onsails/lspkind.nvim",
-      "hrsh7th/cmp-nvim-lsp-signature-help",
     },
   },
   {
@@ -156,19 +154,6 @@ return {
     end,
     dependencies = {
       "lewis6991/gitsigns.nvim",
-    },
-  },
-  {
-    "SmiteshP/nvim-navic",
-    dependencies = { "neovim/nvim-lspconfig" },
-    config = function()
-      require("configs.nvim-navic")
-    end,
-  },
-  {
-    "j-hui/fidget.nvim",
-    opts = {
-      -- options
     },
   },
   {
@@ -265,12 +250,6 @@ return {
     keys = {
       { "<m-g>", "<cmd>LazyGit<cr>", desc = "LazyGit" },
     },
-  },
-  {
-    "terrortylor/nvim-comment",
-    config = function()
-      require("configs.nvim-comment")
-    end,
   },
   {
     "JoosepAlviste/nvim-ts-context-commentstring",
