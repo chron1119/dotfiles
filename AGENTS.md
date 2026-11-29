@@ -31,7 +31,11 @@
 - プラグイン宣言は `lua/plugins/`、詳細設定は `lua/configs/` という既存の分割を維持してください。設定ファイルが存在するだけでは有効とは限らないため、`require()` やプラグイン宣言を確認してください。
 - LSP は `vim.lsp.config()` / `vim.lsp.enable()` を使用しています。古い設定方式への置き換えや関連プラグインの一括更新を、依頼なく行わないでください。
 - Linux・Windows・macOS の判定、シェル、パス、ビルドコマンドの差を尊重してください。対応していない OS の動作を、検証済みと説明しないでください。
-- キーマップ変更時は、モード・既存割り当て・Leader・ターミナル側のキー処理との衝突を確認してください。
+- キーマップ変更時は、変更するモードごとに次の衝突を確認してください。
+  - Neovim: `nvim/lua/` 全体の割り当て（`vim.keymap.set` / `map` / which-key の `wk.add` / lazy.nvim の `keys`）と、プラグインのバッファローカルな割り当て（oil、telescope、nvim-tree など）。
+  - WezTerm / tmux: `wezterm/keybinds.lua` と Leader（`wezterm/wezterm.lua` の `config.leader`）、`.tmux.conf` のプレフィックスと `bind`。WezTerm や tmux が先に受け取ったキーは Neovim に届きません。
+  - ターミナルモードの割り当ては、シェル（zsh の Emacs キーバインド）や TUI アプリ（Claude Code、fzf、lazygit など）のキーも奪うため、`<Esc>` や `<C-h/k/l/w>` のように、よく使うキーに注意してください。
+  - macOS では、左 Option を Alt として送る（WezTerm の既定の動き）前提で `<M-…>` を使っています。Windows Terminal の設定（`WinTerm/setting.json`）にも関わる場合は、未検証の OS として報告してください。
 - Neovim の Lua は `nvim/stylua.toml` に従います（2 スペース、120 桁、LF）。WezTerm は既存のタブ字下げなど、周辺のスタイルを維持してください。
 - 全ファイルへの一括整形は避け、変更対象だけを扱ってください。
 
