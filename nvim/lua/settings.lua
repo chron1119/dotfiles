@@ -60,6 +60,15 @@ else
   set("winblend", 20, {})
   set("pumblend", 20, {})
   set("termguicolors", true, {})
+  set("undofile", true, {})
+  set("ignorecase", true, {})
+  set("smartcase", true, {})
+  set("splitright", true, {})
+  set("splitbelow", true, {})
+  set("updatetime", 250, {})
+
+  -- 0.11 以降は既定で無効になった行末の診断表示を有効にする
+  vim.diagnostic.config({ virtual_text = true })
 
   local term = augroup("my_term", {})
   autocmd({ "TermOpen" }, { group = term, command = "startinsert" })
