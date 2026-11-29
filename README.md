@@ -242,6 +242,10 @@ $Preview = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToStri
 - **Lua**: 整形設定は `nvim/stylua.toml`、静的解析設定は `nvim/selene.toml` と `wezterm/selene.toml` にあります。変更対象だけを確認してください。
   - 例: `stylua --check --config-path nvim/stylua.toml nvim/init.lua`
   - Selene は対象ディレクトリで実行します。Neovim では `nvim/vim.yml` も使用します。既存設定や外部 API に起因する警告と、変更で生じた問題を区別してください。
+  - `scripts/check-lua.sh`（Windows は `scripts/check-lua.ps1`）で、`nvim/` と `wezterm/` 配下の変更した Lua ファイルについて、構文（`nvim --clean --headless` の `loadfile`。プラグインは読み込みません）、StyLua（`nvim/` のみ）、Selene をまとめて確認できます。
+    - 引数なしで未コミットの変更、`--base <rev>` で `<rev>` から HEAD までの変更、パス指定でそのファイルを対象にします。
+    - StyLua / Selene は PATH になければ Mason の `bin` から探します。見つからない確認は `SKIPPED` と表示し、`--strict` を付けたときだけ失敗として扱います。
+    - 変更していない行への指摘も表示されます。上記のとおり、既存の問題と区別してください。
 - **Neovim**: 通常起動と、関連する場合は VSCode Neovim 内で変更した機能を確認してください。必要に応じて `:checkhealth` を使用します。通常起動はプラグイン取得や Mason のインストールを起こす場合があります。
 - **WezTerm / tmux**: 設定再読み込み時のエラーと対象操作を確認してください。tmux は Prefix + `r` で再読み込みできます。
 - **配置スクリプト**: 実適用のテストも一時ディレクトリで行い、新規リンク、同じリンクへの再実行、異なるリンクの競合、`--force`、通常ファイル / ディレクトリの保護、`SKILL.md` がないディレクトリの扱いを確認してください。Windows の権限エラー（WinError 1314）は、開発者モードまたは適切な権限で対処します。
