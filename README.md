@@ -242,7 +242,7 @@ $Preview = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToStri
 - **Lua**: 整形設定は `nvim/stylua.toml`、静的解析設定は `nvim/selene.toml` と `wezterm/selene.toml` にあります。変更対象だけを確認してください。
   - 例: `stylua --check --config-path nvim/stylua.toml nvim/init.lua`
   - Selene は対象ディレクトリで実行します。Neovim では `nvim/vim.yml` も使用します。既存設定や外部 API に起因する警告と、変更で生じた問題を区別してください。
-  - `scripts/check-lua.sh`（Windows は `scripts/check-lua.ps1`）で、`nvim/` と `wezterm/` 配下の変更した Lua ファイルについて、構文（`nvim --clean --headless` の `loadfile`。プラグインは読み込みません）、StyLua（`nvim/` のみ）、Selene をまとめて確認できます。
+  - `sh scripts/check-lua.sh`（Windows は `.\scripts\check-lua.ps1`）で、`nvim/` と `wezterm/` 配下の変更した Lua ファイルについて、構文（`nvim --clean --headless` の `loadfile`。プラグインは読み込みません）、StyLua（`nvim/` のみ）、Selene をまとめて確認できます。
     - 引数なしで未コミットの変更、`--base <rev>` で `<rev>` から HEAD までの変更、パス指定でそのファイルを対象にします。
     - StyLua / Selene は PATH になければ Mason の `bin` から探します。見つからない確認は `SKIPPED` と表示し、`--strict` を付けたときだけ失敗として扱います。
     - 変更していない行への指摘も表示されます。上記のとおり、既存の問題と区別してください。
