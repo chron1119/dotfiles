@@ -179,6 +179,7 @@ clone 後に tmux を起動（起動中なら Prefix + `r` で再読み込み）
 | `code-review` | ソースコード変更のレビュー |
 | `merge-readiness` | main への取り込み可否の評価 |
 | `release-readiness` | リリース準備・公開可否・依頼された公開操作 |
+| `work-retrospective` | 作業の振り返りと、ルール化・スキル化・仕組み化の提案 |
 
 ### 配置方法
 
