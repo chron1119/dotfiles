@@ -174,11 +174,6 @@ return {
   {
     "folke/trouble.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    opts = {
-      -- your configuration comes here
-      --   -- or leave it empty to use the default settings
-      --     -- refer to the configuration section below
-    },
     config = function()
       require("configs.trouble")
     end,
@@ -192,7 +187,6 @@ return {
   {
     "lukas-reineke/indent-blankline.nvim",
     main = "ibl",
-    opts = {},
     config = function()
       require("configs.indent-blankline")
     end,

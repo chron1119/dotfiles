@@ -1,11 +1,8 @@
 local go = require("go")
 
-local capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities())
-
 go.setup({
-  lsp_cfg = {
-    capabilities = capabilities,
-  },
+  -- capabilities は nvim-lspconfig.lua の vim.lsp.config("*") で設定している
+  lsp_cfg = true,
   trouble = true,
   luasnip = true,
 })

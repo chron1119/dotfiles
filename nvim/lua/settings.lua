@@ -3,6 +3,7 @@ local opt = vim.opt
 local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 local set = vim.api.nvim_set_option_value
+local is_vscode = require("utils").is_vscode
 
 -- common settings
 local common = vim.api.nvim_create_augroup("my_common", {})
@@ -18,7 +19,7 @@ end
 set("clipboard", "unnamedplus", {})
 
 -- vscode settings
-if vim.g.vscode == 1 then
+if is_vscode() then
   local vscode = require("vscode")
   vim.notify = vscode.notify
   set("cmdheight", 4, {})
@@ -46,7 +47,6 @@ else
   set("laststatus", 3, {})
   set("number", true, {})
   set("helplang", "ja", {})
-  set("encoding", "utf-8", {})
   opt.fileencodings = { "utf-8", "sjis", "iso-2022-jp", "euc-jp" }
   set("swapfile", false, {})
   set("tabstop", 2, {})

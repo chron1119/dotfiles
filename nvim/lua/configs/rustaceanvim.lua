@@ -13,7 +13,6 @@ local function get_mason_lsp_bin_path(lsp_name, bin_name)
 end
 
 local lsp_format = require("lsp_utils").lsp_format
-local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 -- rustaceanvim
 vim.g.rustaceanvim = {
@@ -25,17 +24,16 @@ vim.g.rustaceanvim = {
       return { ra_bin }
     end,
     on_attach = function(client, bufnr)
-      if client.supports_method("textDocument/formatting") then
+      if client:supports_method("textDocument/formatting") then
         vim.keymap.set("n", "<space>f", function()
           lsp_format(bufnr)
         end, { buffer = bufnr, desc = "lsp: Format" })
       end
-      if client.supports_method("textDocument/rangeFormatting") then
+      if client:supports_method("textDocument/rangeFormatting") then
         vim.keymap.set("x", "<space>f", function()
           lsp_format(bufnr)
         end, { buffer = bufnr, desc = "lsp: Format" })
       end
     end,
-    capabilities = capabilities,
   },
 }

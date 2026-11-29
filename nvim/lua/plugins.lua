@@ -1,6 +1,6 @@
 -- plugin manager(Lazy.nvim)
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     "git",
     "clone",
@@ -41,7 +41,7 @@ local opts = {
 }
 
 require("lazy").setup({
-  { import = "plugins.common", cond = true},
-  { import = "plugins.vscode", cond = is_vscode()},
-  { import = "plugins.nvim", cond = not is_vscode()}
+  { import = "plugins.common", cond = true },
+  { import = "plugins.vscode", cond = is_vscode() },
+  { import = "plugins.nvim", cond = not is_vscode() },
 }, opts)
