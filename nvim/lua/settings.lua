@@ -46,7 +46,6 @@ else
 
   set("laststatus", 3, {})
   set("number", true, {})
-  set("helplang", "ja", {})
   opt.fileencodings = { "utf-8", "sjis", "iso-2022-jp", "euc-jp" }
   set("swapfile", false, {})
   set("tabstop", 2, {})
