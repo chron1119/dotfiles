@@ -53,15 +53,16 @@ local function opts(desc)
   return { desc = "nvim-tree: " .. desc }
 end
 
-vim.keymap.set("n", "<leader>tt", [[<cmd>Ex<CR>]], opts("toggle tree"))
+-- <leader>t は gitsigns の切り替えに使うため、<leader>e（explorer）に置く
+vim.keymap.set("n", "<leader>e", [[<cmd>Ex<CR>]], opts("toggle tree"))
 
-vim.keymap.set("n", "<leader>tf", function()
+vim.keymap.set("n", "<leader>E", function()
   vim.cmd([[hi NvimTreeNormal guibg=NONE ctermbg=NONE]])
   api.tree.focus()
 end, opts("focus tree"))
 
 local group = vim.api.nvim_create_augroup("MyNTree", {})
-vim.api.nvim_create_autocmd({"QuitPre"}, {
+vim.api.nvim_create_autocmd({ "QuitPre" }, {
   group = group,
-  command = "NvimTreeClose"
+  command = "NvimTreeClose",
 })

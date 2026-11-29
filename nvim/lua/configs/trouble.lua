@@ -22,8 +22,6 @@ trouble.setup({
 })
 
 local wk = require("which-key")
-local opts = { mode = "diagnostics", skip_groups = true, jump = true }
-
 wk.add({
   { "<leader>x", group = "Trouble" },
   { "<leader>xX", "<cmd>Trouble diagnostics_buffer toggle<cr>", desc = "Toggle Trouble: Diagnostics Buffer" },
@@ -31,9 +29,10 @@ wk.add({
   { "<leader>xp", "<cmd>Trouble preview_float toggle<cr>", desc = "Toggle Trouble: preview_float" },
   { "<leader>xq", "<cmd>Trouble quickfix toggle<cr>", desc = "Toggle Trouble: QuickFix" },
   { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Toggle Trouble" },
-  { "gF", "<cmd>Trouble diagnostics first<cr>", desc = "First Trouble" },
-  { "gL", "<cmd>Trouble diagnostics last<cr>", desc = "Last Trouble" },
-  { "gR", "<cmd>Trouble lsp_references toggle<cr>", desc = "Toggle Trouble: LSP References" },
-  { "gn", "<cmd>Trouble diagnostics next<cr>", desc = "Next Trouble" },
-  { "gp", "<cmd>Trouble diagnostics prev<cr>", desc = "Prev Trouble" },
+  -- 組み込みの gn / gp / gF / gR を上書きしないよう、<leader>x の下に置く
+  { "<leader>xg", "<cmd>Trouble diagnostics first<cr>", desc = "First Trouble" },
+  { "<leader>xG", "<cmd>Trouble diagnostics last<cr>", desc = "Last Trouble" },
+  { "<leader>xr", "<cmd>Trouble lsp_references toggle<cr>", desc = "Toggle Trouble: LSP References" },
+  { "<leader>xj", "<cmd>Trouble diagnostics next<cr>", desc = "Next Trouble" },
+  { "<leader>xk", "<cmd>Trouble diagnostics prev<cr>", desc = "Prev Trouble" },
 })

@@ -104,6 +104,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
 
     -- LSP が接続したバッファにだけ割り当てる
+    -- 参照・名前変更・コードアクションなどは、組み込みの grr / grn / gra / gri / grt も使える
     wk.add({
       {
         buffer = ev.buf,
@@ -114,7 +115,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
         { "<space>rn", "<cmd>Lspsaga rename<CR>", desc = "LSP: rename" },
         { "<space>c", group = "LSP: Code Action" },
         { "<space>ca", "<cmd>Lspsaga code_action<CR>", desc = "LSP: code action", mode = "nv" },
-        { "gr", "<cmd>lua vim.lsp.buf.references()<CR>", desc = "LSP: references" },
         { "ge", "<cmd>Lspsaga show_line_diagnostics<CR>", desc = "LSP: show line diagnostics" },
         { "<space>o", "<cmd>Lspsaga outline<CR>", desc = "LSP: outline" },
         { "<space>w", group = "LSP: workspace" },
