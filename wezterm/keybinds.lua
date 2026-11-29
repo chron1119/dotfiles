@@ -147,6 +147,7 @@ return {
 		{ key = "s", mods = "LEADER|CTRL", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
 		{ key = "v", mods = "LEADER|CTRL", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },
 		{ key = "w", mods = "LEADER|CTRL", action = act.CloseCurrentPane({ confirm = true }) },
+		{ key = "\\", mods = "LEADER|CTRL", action = act.SendKey({ key = "\\", mods = "CTRL" }) },
 		{ key = "h", mods = "LEADER", action = act.ActivatePaneDirection("Left") },
 		{ key = "l", mods = "LEADER", action = act.ActivatePaneDirection("Right") },
 		{ key = "k", mods = "LEADER", action = act.ActivatePaneDirection("Up") },
