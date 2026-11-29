@@ -3,6 +3,6 @@ vim.o.timeoutlen = 500
 
 require("which-key").setup({
   layout = {
-    spacing = 5
-  }
+    spacing = 5,
+  },
 })

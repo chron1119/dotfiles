@@ -7,7 +7,7 @@ bufferline.setup({
     --- diagnostics_dict is a dictionary from error level ("error", "warning" or "info")to number of errors for each level.
     --- this should return a string
     --- Don't get too fancy as this function will be executed a lot
-    diagnostics_indicator = function(count, level, diagnostics_dict, context)
+    diagnostics_indicator = function(_, _, diagnostics_dict, _)
       local s = " "
       for e, n in pairs(diagnostics_dict) do
         local sym = e == "error" and " " or (e == "warning" and " " or " ")

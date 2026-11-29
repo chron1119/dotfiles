@@ -1,6 +1,6 @@
 local treesj = require("treesj")
 treesj.setup({
-  use_default_keymaps = false
+  use_default_keymaps = false,
 })
 
 local wk = require("which-key")
