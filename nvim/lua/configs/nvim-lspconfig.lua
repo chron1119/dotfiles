@@ -16,7 +16,6 @@ end
 local servers = {
   "pyright",
   "lua_ls",
-  -- "jdtls",
   "ruff",
   "html",
   "emmet_ls",
@@ -64,9 +63,6 @@ end
 
 -- lua
 -- vim.lsp.enable("lua_ls")
-
--- java
--- nvimではjavaを扱わない
 
 -- python
 -- vim.lsp.enable("pyright")
@@ -194,7 +190,7 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 
 -- dap settings
 require("mason-nvim-dap").setup({
-  ensure_installed = { "python", "js", "javadbg", "javatest" },
+  ensure_installed = { "python", "js" },
   automatic_installation = false,
   handlers = {
     -- python も含め、Mason で導入したアダプターを使う既定の設定にする

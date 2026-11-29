@@ -25,8 +25,6 @@ return {
       require("configs.tree-sitter-manager")
     end,
   },
-  "sainnhe/everforest",
-  "tomasiser/vim-code-dark",
   {
     "chrisgrieser/nvim-recorder",
     dependencies = "rcarriga/nvim-notify", -- optional
@@ -63,7 +61,6 @@ return {
       require("configs.crates")
     end,
   },
-  "EdenEast/nightfox.nvim",
   {
     "Mofiqul/vscode.nvim",
     lazy = true,
@@ -110,11 +107,6 @@ return {
       "hrsh7th/cmp-nvim-lsp-signature-help",
     },
   },
-  -- { "mfussenegger/nvim-jdtls" },
-  {
-    "nvim-java/nvim-java",
-    config = false,
-  },
   {
     "folke/lazydev.nvim",
     ft = "lua",
@@ -150,9 +142,6 @@ return {
       require("configs.lspsaga")
       require("configs.nvim-lspconfig")
     end,
-    dependencies = {
-      "pmizio/typescript-tools.nvim",
-    },
   },
   {
     "lewis6991/gitsigns.nvim",
@@ -237,30 +226,12 @@ return {
       require("configs.noice")
     end,
   },
-  -- {
-  --   "codota/tabnine-nvim",
-  --   build = tabnine_build_path(),
-  --   config = function()
-  --     require("configs.tabnine")
-  --   end,
-  -- },
   {
     "rmagatti/auto-session",
     config = function()
       require("configs.auto-session")
     end,
   },
-  -- {
-  --   "romgrk/barbar.nvim",
-  --   dependencies = {
-  --     "lewis6991/gitsigns.nvim",     -- OPTIONAL: for git status
-  --     "nvim-tree/nvim-web-devicons", -- OPTIONAL: for file icons
-  --   },
-  --   version = "^1.0.0",              -- optional: only update when a new 1.x version is released
-  --   config = function()
-  --     require("configs.barbar")
-  --   end,
-  -- },
   {
     "akinsho/bufferline.nvim",
     version = "*",

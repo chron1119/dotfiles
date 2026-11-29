@@ -37,7 +37,6 @@ else
       end,
     },
     sources = cmp.config.sources({
-      { name = "codecompanion" },
       { name = "lazydev" },
       {
         name = "nvim_lsp",
@@ -114,9 +113,6 @@ else
           vim_item = require("tailwindcss-colorizer-cmp").formatter(entry, vim_item)
           return vim_item
         end,
-        symbol_map = {
-          Copilot = "",
-        },
       }),
     },
     preselect = "None",
